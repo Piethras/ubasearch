@@ -80,14 +80,18 @@ class BM25Ranker(Ranker):
             self.idf[term] = max(idf, 0.0) if floor_idf else idf
 
     def score(self, terms: list[str]) -> dict[int, float]:
+        return self.score_weighted(Counter(terms))
+
+    def score_weighted(self, weights: dict[str, float]) -> dict[int, float]:
+        """BM25 with a weight per query term (a repeated term has weight 2, 3, ...)."""
         avg_len = self.index.avg_doc_len
         scores: dict[int, float] = defaultdict(float)
-        for term in terms:                      # repeated query terms count each time
+        for term, weight in weights.items():
             idf = self.idf.get(term)
             if not idf:                         # unknown term, or weight floored to 0
                 continue
             for doc, positions in self.index.postings[term].items():
                 tf = len(positions)
                 norm = self.k1 * (1 - self.b + self.b * self.index.doc_len[doc] / avg_len)
-                scores[doc] += idf * tf * (self.k1 + 1) / (tf + norm)
+                scores[doc] += weight * idf * tf * (self.k1 + 1) / (tf + norm)
         return dict(scores)

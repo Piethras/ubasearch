@@ -1,0 +1,7 @@
+README.md
+pyproject.toml
+src/ubasearch.egg-info/PKG-INFO
+src/ubasearch.egg-info/SOURCES.txt
+src/ubasearch.egg-info/dependency_links.txt
+src/ubasearch.egg-info/requires.txt
+src/ubasearch.egg-info/top_level.txt

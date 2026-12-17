@@ -1,8 +1,3 @@
-"""Evaluation measures: P@10, average precision (MAP) and nDCG@10.
-
-Written to be checked against starter.py's functions on the same ranking.
-"""
-
 from __future__ import annotations
 
 import math

@@ -16,11 +16,6 @@ def load_stopwords(path: str | Path) -> frozenset[str]:
 
 
 class TextProcessor:
-    """Turns raw text into a list of index terms.
-
-    Documents and queries must go through the same TextProcessor settings,
-    otherwise query terms never meet the indexed terms.
-    """
 
     def __init__(
         self,

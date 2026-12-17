@@ -1,5 +1,3 @@
-"""Ranked retrieval: tf-idf with cosine similarity, and BM25 (our own code)."""
-
 from __future__ import annotations
 
 import math
@@ -9,7 +7,6 @@ from .index import InvertedIndex
 
 
 class Ranker:
-    """Base class: subclasses implement score(terms) -> {doc_id: score}."""
 
     def __init__(self, index: InvertedIndex) -> None:
         self.index = index
@@ -29,7 +26,6 @@ class Ranker:
 
 
 class TfIdfRanker(Ranker):
-    """Weight (1 + log10 tf) * log10(N / df) in documents and query, cosine."""
 
     def __init__(self, index: InvertedIndex) -> None:
         super().__init__(index)
@@ -61,7 +57,6 @@ class TfIdfRanker(Ranker):
 
 
 class BM25Ranker(Ranker):
-    """Okapi BM25 with idf = ln((N - df + 0.5) / (df + 0.5)), floored at 0."""
 
     def __init__(
         self,

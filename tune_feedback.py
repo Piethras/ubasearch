@@ -1,5 +1,3 @@
-"""Choose Rocchio settings on odd-numbered queries, report on even-numbered ones."""
-
 import itertools
 
 from ubasearch.cranfield import load_documents, load_qrels, load_queries

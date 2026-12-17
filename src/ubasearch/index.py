@@ -1,5 +1,3 @@
-"""Positional inverted index: build, statistics, save and load."""
-
 from __future__ import annotations
 
 import json
@@ -11,11 +9,6 @@ from .textproc import TextProcessor
 
 
 class InvertedIndex:
-    """term -> {doc_id: [positions]}, plus the length of every document.
-
-    Positions count processed terms (after stop-word removal), from 0.
-    """
-
     def __init__(self) -> None:
         self.postings: dict[str, dict[int, list[int]]] = {}
         self.doc_len: dict[int, int] = {}

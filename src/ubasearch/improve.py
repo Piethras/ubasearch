@@ -1,5 +1,3 @@
-"""M6: pseudo-relevance feedback (Rocchio with gamma = 0) on top of BM25."""
-
 from __future__ import annotations
 
 import math
@@ -10,9 +8,6 @@ from .ranking import BM25Ranker, Ranker
 
 
 class RocchioRanker(Ranker):
-    """BM25, then feedback: assume the top k documents are relevant, take the
-    centroid of their tf-idf vectors, add the m strongest terms that are not
-    already in the query with weight w, and run BM25 again."""
 
     def __init__(
         self,

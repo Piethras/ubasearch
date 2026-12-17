@@ -1,5 +1,3 @@
-"""Rebuild every configuration and print the results table (M4, M5, M6)."""
-
 import csv
 from pathlib import Path
 
@@ -10,7 +8,6 @@ from ubasearch.metrics import evaluate
 from ubasearch.ranking import BM25Ranker, TfIdfRanker
 from ubasearch.textproc import TextProcessor
 
-# Fixed before looking at any result (the guide's setting), not tuned on the queries.
 FEEDBACK = dict(k=10, m=10, w=0.5)
 
 

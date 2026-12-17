@@ -1,16 +1,3 @@
-"""Boolean and phrase queries over the positional index (M3).
-
-Grammar (precedence NOT, then AND, then OR; brackets override; two terms with
-no operator between them mean AND):
-
-    expr    := and_expr ( OR and_expr )*
-    and_expr:= [NOT] primary ( [AND] [NOT] primary )*
-    primary := "(" expr ")" | "quoted phrase" | term
-
-AND, OR and NOT must be written in capital letters. Every term and phrase goes
-through the same TextProcessor as the documents.
-"""
-
 from __future__ import annotations
 
 import re
@@ -25,8 +12,6 @@ _OPERATORS = {"AND", "OR", "NOT"}
 class QueryError(ValueError):
     """The query text is malformed; the message is meant for the user."""
 
-
-# ---- the three postings merges: each walks two sorted lists once ----
 
 def intersect(a: list[int], b: list[int]) -> list[int]:
     """AND: documents in both lists."""

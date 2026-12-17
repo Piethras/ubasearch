@@ -1,8 +1,8 @@
 import time
 
-from ubasearch.cranfield import load_documents
-from ubasearch.index import build_index
-from ubasearch.textproc import TextProcessor
+from src.ubasearch.cranfield import load_documents
+from src.ubasearch.index import build_index
+from src.ubasearch.textproc import TextProcessor
 
 start = time.perf_counter()
 docs = load_documents("data/cran.all.1400")

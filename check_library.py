@@ -1,8 +1,8 @@
 from rank_bm25 import BM25Okapi
 
-from ubasearch.cranfield import doc_text, load_documents, load_qrels, load_queries
-from ubasearch.metrics import evaluate
-from ubasearch.textproc import TextProcessor
+from src.ubasearch.cranfield import doc_text, load_documents, load_qrels, load_queries
+from src.ubasearch.metrics import evaluate
+from src.ubasearch.textproc import TextProcessor
 
 docs = load_documents("data/cran.all.1400")
 queries = load_queries("data/cran.qry")

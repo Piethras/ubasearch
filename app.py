@@ -2,7 +2,7 @@ import argparse
 import os
 import time
 
-from ubasearch.engine import MODELS, SearchEngine, SearchError
+from src.ubasearch.engine import MODELS, SearchEngine, SearchError
 
 MODEL_NAMES = {
     "rocchio": "BM25 + Rocchio feedback",

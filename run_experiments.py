@@ -1,12 +1,12 @@
 import csv
 from pathlib import Path
 
-from ubasearch.cranfield import load_documents, load_qrels, load_queries
-from ubasearch.improve import RocchioRanker
-from ubasearch.index import build_index
-from ubasearch.metrics import evaluate
-from ubasearch.ranking import BM25Ranker, TfIdfRanker
-from ubasearch.textproc import TextProcessor
+from src.ubasearch.cranfield import load_documents, load_qrels, load_queries
+from src.ubasearch.improve import RocchioRanker
+from src.ubasearch.index import build_index
+from src.ubasearch.metrics import evaluate
+from src.ubasearch.ranking import BM25Ranker, TfIdfRanker
+from src.ubasearch.textproc import TextProcessor
 
 FEEDBACK = dict(k=10, m=10, w=0.5)
 

@@ -1,11 +1,11 @@
 import itertools
 
-from ubasearch.cranfield import load_documents, load_qrels, load_queries
-from ubasearch.improve import RocchioRanker
-from ubasearch.index import build_index
-from ubasearch.metrics import evaluate
-from ubasearch.ranking import BM25Ranker
-from ubasearch.textproc import TextProcessor
+from src.ubasearch.cranfield import load_documents, load_qrels, load_queries
+from src.ubasearch.improve import RocchioRanker
+from src.ubasearch.index import build_index
+from src.ubasearch.metrics import evaluate
+from src.ubasearch.ranking import BM25Ranker
+from src.ubasearch.textproc import TextProcessor
 
 docs = load_documents("data/cran.all.1400")
 queries = load_queries("data/cran.qry")
